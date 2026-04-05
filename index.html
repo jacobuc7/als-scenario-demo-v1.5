@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>ALS scenario demo v1.5</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div id="app">
+
+  <!-- START / DISCLAIMER -->
+  <section id="startScreen" class="screen active">
+    <div class="card narrow">
+      <h1>ALS Training Scenario</h1>
+
+      <p>
+        This scenario is intended for educational and training purposes only.
+        It does not replace department protocols, medical direction, or formal certification.
+      </p>
+
+      <p>
+        All patient care decisions in real-world situations must follow your department
+        guidelines, local protocols, and medical direction.
+      </p>
+
+      <p>
+        By continuing, you acknowledge this is a simulated training environment and you are
+        responsible for real-world clinical decisions.
+      </p>
+
+      <div class="ownershipBox">
+        <strong>Ownership:</strong><br>
+        This training scenario was created by Jacob Draughn.<br>
+        This content may not be copied, sold, or redistributed without permission.
+      </div>
+
+      <button class="mainBtn" onclick="startScenario()">Begin Scenario</button>
+    </div>
+  </section>
+
+  <!-- DISPATCH -->
+  <section id="dispatchScreen" class="screen">
+    <div class="card narrow">
+      <h2>Dispatch</h2>
+      <p id="dispatchText"></p>
+      <button id="goEnRouteBtn" class="mainBtn" style="display:none;" onclick="goEnRoute()">Go En Route</button>
+    </div>
+  </section>
+
+  <!-- EN ROUTE -->
+  <section id="enRouteScreen" class="screen">
+    <div class="card narrow">
+      <h2>En Route</h2>
+      <p>You respond lights and sirens to a private residence.</p>
+      <p>No further updates from dispatch.</p>
+      <button class="mainBtn" onclick="arriveOnScene()">Arrive on Scene</button>
+    </div>
+  </section>
+
+  <!-- SCENE -->
+  <section id="sceneScreen" class="screen sceneScreen">
+    <iframe
+      class="sceneVideo"
+      src="https://www.youtube.com/embed/eXewoIHv3eU?autoplay=1&mute=1&loop=1&playlist=eXewoIHv3eU&controls=0"
+      frameborder="0"
+      allow="autoplay">
+    </iframe>
+
+    <div class="sceneShadeTop"></div>
+    <div class="sceneShadeBottom"></div>
+
+    <div id="sceneText" class="sceneText"></div>
+    <div id="scenePrompt" class="scenePrompt"></div>
+
+    <div id="sceneChoices" class="sceneChoices" style="display:none;">
+      <button class="choiceBtn" onclick="handleFirstChoice('abc')">Primary Assessment (ABCs)</button>
+      <button class="choiceBtn" onclick="handleFirstChoice('pain')">Ask About Chest Pain</button>
+      <button class="choiceBtn" onclick="handleFirstChoice('vitals')">Obtain Vitals</button>
+      <button class="choiceBtn" onclick="handleFirstChoice('nitro')">Administer Nitroglycerin</button>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedbackScreen" class="screen">
+    <div class="card narrow">
+      <h2 id="feedbackTitle">Update</h2>
+      <p id="feedbackBody"></p>
+      <button id="feedbackContinueBtn" class="mainBtn" onclick="runFeedbackContinue()">Continue</button>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="historyScreen" class="screen">
+    <div class="card">
+      <div class="layout">
+        <div class="mainPanel">
+          <h2>Focused Assessment</h2>
+
+          <button class="notesBtn" onclick="openNotes()">📝 View Notes</button>
+
+          <div class="infoBox">
+            <strong>Patient:</strong> 87 y/o male
+          </div>
+
+          <div class="infoBox">
+            <strong>General Impression:</strong><br>
+            Alert, pale, diaphoretic, clutching chest, appears uncomfortable.
+          </div>
+
+          <div class="infoBox">
+            <strong>History:</strong><br>
+            Chest pain began about 20 minutes ago.<br>
+            Describes it as pressure in the center of the chest.<br>
+            Rates it 8/10.<br>
+            No known allergies.<br>
+            Past history of hypertension.
+          </div>
+
+          <p>You continue your assessment and gather focused information.</p>
+
+          <button class="mainBtn" onclick="goToNextPriority()">Continue</button>
+        </div>
+
+        <aside class="sidePanel">
+          <div class="vitalsBox">
+            <h3>Vitals</h3>
+            <div id="vitalsBoxHistory">BP: -- / --<br>HR: --<br>RR: --<br>SpO2: --</div>
+            <button class="smallBtn" onclick="recheckVitals()">Check / Recheck Vitals</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIORITY -->
+  <section id="priorityScreen" class="screen">
+    <div class="card">
+      <div class="layout">
+        <div class="mainPanel">
+          <h2>Next Priority</h2>
+          <p>The patient looks increasingly uncomfortable. What is your next priority?</p>
+
+          <button class="notesBtn" onclick="openNotes()">📝 View Notes</button>
+
+          <button class="choiceBtn" onclick="handlePriorityChoice('ecg')">Obtain 12-Lead ECG</button>
+          <button class="choiceBtn" onclick="handlePriorityChoice('aspirin')">Administer Aspirin</button>
+          <button class="choiceBtn" onclick="handlePriorityChoice('iv')">Establish IV Access</button>
+          <button class="choiceBtn" onclick="handlePriorityChoice('nitro')">Administer Nitroglycerin</button>
+        </div>
+
+        <aside class="sidePanel">
+          <div class="vitalsBox">
+            <h3>Vitals</h3>
+            <div id="vitalsBoxPriority">BP: -- / --<br>HR: --<br>RR: --<br>SpO2: --</div>
+            <button class="smallBtn" onclick="recheckVitals()">Recheck Vitals</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ECG -->
+  <section id="ecgQuestionScreen" class="screen">
+    <div class="card narrow">
+      <h2>12-Lead ECG</h2>
+
+      <div class="infoBox">
+        <strong>Findings:</strong><br>
+        ST elevation is noted in leads II, III, and aVF.
+      </div>
+
+      <p>What does this indicate?</p>
+
+      <button class="choiceBtn" onclick="handleECGAnswer(true)">Inferior STEMI</button>
+      <button class="choiceBtn" onclick="handleECGAnswer(false)">NSTEMI</button>
+      <button class="choiceBtn" onclick="handleECGAnswer(false)">Normal ECG</button>
+      <button class="choiceBtn" onclick="handleECGAnswer(false)">Lateral STEMI</button>
+    </div>
+  </section>
+
+  <!-- MOVE -->
+  <section id="moveToAmbulanceScreen" class="screen">
+    <div class="card narrow">
+      <h2>Move to Ambulance</h2>
+      <p>You move the patient to the ambulance for continued care and treatment.</p>
+      <button class="mainBtn" onclick="goToTreatmentPhase()">Continue</button>
+    </div>
+  </section>
+
+  <!-- TREATMENT -->
+  <section id="ecgScreen" class="screen">
+    <div class="card">
+      <div class="layout">
+        <div class="mainPanel">
+          <h2>Ambulance</h2>
+
+          <div class="infoBox">
+            <strong>12-Lead ECG:</strong><br>
+            ST elevation noted in leads II, III, and aVF.
+          </div>
+
+          <p id="ecgText">You recognize this as an inferior STEMI.</p>
+
+          <button class="notesBtn" onclick="openNotes()">📝 View Notes</button>
+
+          <p>What do you do next?</p>
+
+          <button id="aspirinBtn" class="choiceBtn" onclick="handleTreatmentChoice('aspirin')">Administer Aspirin</button>
+          <button id="ivBtn" class="choiceBtn" onclick="handleTreatmentChoice('iv')">Establish IV Access</button>
+          <button id="fluidsBtn" class="choiceBtn" onclick="handleTreatmentChoice('fluids')">Administer 500 mL Fluid Bolus</button>
+          <button id="nitroBtn" class="choiceBtn" onclick="handleTreatmentChoice('nitro')">Administer Nitroglycerin</button>
+          <button id="transportBtn" class="choiceBtn" onclick="handleTreatmentChoice('transport')">Transport</button>
+        </div>
+
+        <aside class="sidePanel">
+          <div class="vitalsBox">
+            <h3>Vitals</h3>
+            <div id="vitalsBoxECG">BP: -- / --<br>HR: --<br>RR: --<br>SpO2: --</div>
+            <button class="smallBtn" onclick="recheckVitals()">Recheck Vitals</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- EN ROUTE CARE -->
+  <section id="enRouteCareScreen" class="screen">
+    <div class="card">
+      <div class="layout">
+        <div class="mainPanel">
+          <h2>En Route Care</h2>
+          <p>You are transporting the patient. Continue care en route.</p>
+          <button class="notesBtn" onclick="openNotes()">📝 View Notes</button>
+          <p>What do you do?</p>
+
+          <button id="enRouteFluidsBtn" class="choiceBtn" onclick="handleEnRouteChoice('fluids')">Administer Additional Fluids</button>
+          <button id="enRoutePainBtn" class="choiceBtn" onclick="handleEnRouteChoice('pain')">Provide Pain Management</button>
+          <button class="choiceBtn" onclick="handleEnRouteChoice('continue')">Continue to Destination Decision</button>
+        </div>
+
+        <aside class="sidePanel">
+          <div class="vitalsBox">
+            <h3>Vitals</h3>
+            <div id="vitalsBoxEnRoute">BP: -- / --<br>HR: --<br>RR: --<br>SpO2: --</div>
+            <button class="smallBtn" onclick="recheckVitals()">Recheck Vitals</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSPORT DESTINATION -->
+  <section id="transportDestinationScreen" class="screen">
+    <div class="card narrow">
+      <h2>Transport Destination</h2>
+      <p>Where are you transporting this patient?</p>
+
+      <button class="choiceBtn" onclick="handleTransportDestination('local')">
+        Local hospital with no cath lab capabilities
+      </button>
+
+      <button class="choiceBtn" onclick="handleTransportDestination('cath')">
+        Hospital 20 minutes away with cath lab capabilities
+      </button>
+    </div>
+  </section>
+
+  <!-- TRANSPORT MODE -->
+  <section id="transportModeScreen" class="screen">
+    <div class="card narrow">
+      <h2>Transport Mode</h2>
+      <p>How are you transporting?</p>
+
+      <button class="choiceBtn" onclick="handleTransportMode('emergent')">
+        Emergent transport
+      </button>
+
+      <button class="choiceBtn" onclick="handleTransportMode('nonemergent')">
+        Non-emergent transport
+      </button>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section id="finalScreen" class="screen">
+    <div class="card narrow">
+      <h2>Scenario Complete</h2>
+
+      <div class="infoBox">
+        <strong>Outcome:</strong><br>
+        <span id="finalOutcomeText"></span>
+      </div>
+
+      <div class="scoreBox">
+        <div id="finalScoreText"></div>
+        <div id="finalBreakdown"></div>
+      </div>
+
+      <details class="infoBox" id="explanationsBox">
+        <summary><strong>View Explanations</strong></summary>
+        <div id="finalExplanations"></div>
+      </details>
+
+      <button class="mainBtn" onclick="restartScenario()">Restart Scenario</button>
+
+      <button class="mainBtn"
+        onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSer58PPOmQ6sj5fPoqfMVhgolMZnpe4-K2E4-so5DhBooYc-Q/viewform')">
+        Give Feedback
+      </button>
+    </div>
+  </section>
+
+  <!-- NOTES MODAL -->
+  <div id="notesModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:999;">
+    <div style="background:#111; padding:20px; border-radius:10px; width:90%; max-width:500px; margin:100px auto; color:white;">
+      <h3>Notes</h3>
+      <div id="notesContent">No notes yet.</div>
+      <br>
+      <button class="mainBtn" onclick="closeNotes()">Close</button>
+    </div>
+  </div>
+
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

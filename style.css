@@ -1,0 +1,260 @@
+body {
+  margin: 0;
+  background: #0b0b0b;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24px;
+  background: #0b0b0b;
+}
+
+.screen.active {
+  display: block;
+}
+
+.card {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #151515;
+  border: 1px solid #2b2b2b;
+  border-radius: 14px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.card.narrow {
+  max-width: 760px;
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+}
+
+p {
+  line-height: 1.5;
+}
+
+.ownershipBox,
+.infoBox,
+.vitalsBox,
+.scoreBox {
+  background: #101010;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.ownershipBox {
+  color: #d0d0d0;
+  font-size: 14px;
+}
+
+.layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.mainPanel {
+  flex: 2;
+}
+
+.sidePanel {
+  flex: 1;
+}
+
+.mainBtn,
+.choiceBtn,
+.smallBtn {
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: white;
+  background: #b30000;
+}
+
+.mainBtn {
+  padding: 12px 18px;
+  font-size: 16px;
+}
+
+.choiceBtn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #242424;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.smallBtn {
+  background: #2b2b2b;
+  padding: 10px 14px;
+  font-size: 14px;
+  margin-top: 14px;
+}
+
+.mainBtn:hover,
+.choiceBtn:hover,
+.smallBtn:hover {
+  opacity: 0.92;
+}
+
+/* 🔥 NEW NOTES BUTTON */
+.notesBtn {
+  display: block;
+  width: 100%;
+  background: linear-gradient(145deg, #b30000, #7a0000);
+  padding: 14px 16px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  text-align: center;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 10px rgba(179, 0, 0, 0.4);
+}
+
+.notesBtn:hover {
+  opacity: 0.95;
+  box-shadow: 0 0 14px rgba(179, 0, 0, 0.7);
+}
+
+/* 🔥 DISABLED BUTTON SYSTEM */
+.choiceBtn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  background: #1a1a1a;
+  color: #777;
+}
+
+.choiceBtn {
+  transition: all 0.2s ease;
+}
+
+/* 🔥 VITALS BUTTON (ADDED ONLY THIS) */
+.vitalsBox .smallBtn {
+  background: linear-gradient(145deg, #b30000, #7a0000);
+  font-weight: bold;
+  box-shadow: 0 0 10px rgba(179, 0, 0, 0.5);
+}
+
+.vitalsBox .smallBtn:hover {
+  box-shadow: 0 0 16px rgba(179, 0, 0, 0.8);
+}
+/* 🔥 END VITALS BUTTON */
+
+.sceneScreen {
+  position: relative;
+  overflow: hidden;
+}
+
+.sceneVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sceneShadeTop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 42%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent);
+  z-index: 1;
+}
+
+.sceneShadeBottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 48%;
+  background: linear-gradient(to top, rgba(0,0,0,0.92), transparent);
+  z-index: 1;
+}
+
+.sceneText,
+.scenePrompt,
+.sceneChoices {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+.sceneText {
+  top: 0;
+  padding: 24px;
+  font-size: 22px;
+}
+
+.scenePrompt {
+  top: 250px;
+  padding: 0 24px;
+  font-size: 24px;
+  font-weight: bold;
+  text-shadow: 1px 1px 4px black;
+}
+
+.sceneChoices {
+  top: 320px;
+  padding: 0 24px 24px 24px;
+  max-width: 760px;
+}
+
+#finalScoreText {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+#finalBreakdown {
+  white-space: pre-line;
+  line-height: 1.5;
+}
+
+.notesModal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+}
+
+.notesCard {
+  width: min(90%, 420px);
+  background: #151515;
+  border: 1px solid #2b2b2b;
+  border-radius: 14px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .scenePrompt {
+    top: 270px;
+    font-size: 20px;
+  }
+
+  .sceneChoices {
+    top: 340px;
+  }
+}
